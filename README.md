@@ -2,7 +2,7 @@
 
 [Izvještaj s analizom i obje pairwise matrice](Izvjestaj.pdf) · [Rezultati svih slučajeva](rezultati/UI.csv) · [Snimci ekrana](dokazi/)
 
-Na [obrascu](https://archive.org/advancedsearch.php) provjereni su naslov, autor i opis. [Generator](dokazi/generator.png) je pokretan do pojave Internet Archivea na [desetom izvlačenju](dokazi/izbor.txt). Izbor je bio uslovljen.
+Na [obrascu](https://archive.org/advancedsearch.php) provjereni su naslov, autor i opis. [Generator](dokazi/generator.png) je pokretan do pojave Internet Archivea na [desetom izvlačenju](dokazi/izbor.txt). Prvobitni izbor je bio uslovljen. [Naknadna provjera](dokazi/provjera.csv) bez zadane domene potvrdila je prvi odgovarajući obrazac na desetoj adresi, sa 11 tekstualnih polja. Status „bez potvrde“ znači da skripta nije našla tri dostupna polja u istom obrascu na pregledanoj stranici. To uključuje nepotpuno učitane stranice.
 
 | Provjera | Ishod |
 |---|---|
@@ -35,3 +35,5 @@ npm install --no-save @playwright/test
 npx playwright install chromium
 npx playwright test loadster.spec.js
 ```
+
+Za ponovnu provjeru zapisanih adresa pokrenuti `python izbor.py`. Za novo izvlačenje pokrenuti `python izbor.py --novi`. Prije otvaranja potvrditi prikladnost adrese. Skripta provjerava početnu stranicu i direktne interne poveznice za naprednu pretragu.
