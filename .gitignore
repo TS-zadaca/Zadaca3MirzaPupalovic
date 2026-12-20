@@ -1,2 +1,6 @@
 __pycache__/
 .venv/
+
+ponavljanje/
+node_modules/
+test-results/
