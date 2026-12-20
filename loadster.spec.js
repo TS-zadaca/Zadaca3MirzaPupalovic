@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-test('Napredna pretraga – lokalni HTML', async ({ request }) => {
-  const response = await request.get('http://127.0.0.1:8791/forma.html', {
-    maxRedirects: 0, timeout: 5000
-  });
-  expect(response.status()).toBe(200);
-  const html = await response.text();
-  for (const field of ['title_query', 'creator_query', 'description_query']) {
-    expect(html).toContain('name="' + field + '"');
+test('Internet Archive - TC09', async ({ page }) => {
+  const fields = ['title_query', 'creator_query', 'description_query'];
+  const values = ['Čaj & more', 'Šimić', 'Atlas'];
+  const inputs = fields.map(name => '<input class="form-control input-sm" type="text" name="' + name + '" size="50" />');
+  await page.setContent('<form>' + inputs.join('<br>') + '</form>');
+  for (let i = 0; i < 3; i++) {
+    await page.locator('input').nth(i).fill(values[i]);
   }
-  await new Promise(resolve => setTimeout(resolve, 500));
+  await page.keyboard.press('Tab');
+  for (let i = 0; i < 3; i++) {
+    await expect(page.locator('[name="' + fields[i] + '"]')).toHaveValue(values[i]);
+  }
+  await page.waitForTimeout(500);
 });

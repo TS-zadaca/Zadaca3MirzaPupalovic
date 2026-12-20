@@ -8,7 +8,7 @@ Na [obrascu](https://archive.org/advancedsearch.php) provjereni su naslov, autor
 |---|---|
 | [Pingdom](dokazi/pingdom.png) | 1,78 s, 372,2 KB, 23 zahtjeva, B (82) |
 | [Locust](locustfile.py) | 582 zahtjeva lokalnoj kopiji HTML-a, bez grešaka |
-| [Loadster](loadster.spec.js) | Skripta provjerena lokalno u Playwrightu. Mjerenje u Loadsteru nije izvršeno. |
+| [Loadster](loadster.spec.js) | [134 iteracije bez grešaka](dokazi/loadster.jpg), 3 bota, izdvojena polja bez HTTP zahtjeva. |
 | Pairwise | Ručna matrica i AllPairs imaju po 9 redova i pokrivaju svih 27 parova. Tri reda su zajednička. |
 | [Selenium](test_ui.py) | Svih 15 provjera unosa je prošlo. Obrazac se ne šalje. |
 
@@ -22,6 +22,16 @@ python test_ui.py
 bash load.sh
 ```
 
-Novi rezultati idu u direktorij `ponavljanje/`. U CSV-u oznaka 1 znači pripadnost matrici, a tri cifre ABC predstavljaju nivoe iz tabele na stranici 4. Prazna ćelija označava prazan unos.
+Novi rezultati idu u direktorij `ponavljanje/`. U CSV-u oznaka 1 znači pripadnost matrici, a tri cifre ABC predstavljaju nivoe iz tabele na stranici 5. Prazna ćelija označava prazan unos.
 
-Za lokalnu provjeru Loadster skripte pokrenuti `python -m http.server 8791 --bind 127.0.0.1 --directory lokalno`. U drugom terminalu uz instaliran Node.js pokrenuti `npm install --no-save @playwright/test` pa `npx playwright test loadster.spec.js`. Za opterećenje u Loadsteru potreban je privatni Engine koji može pristupiti istom lokalnom serveru. Postavke su na stranici 3.
+### Loadster
+
+U Loadsteru odabrati Playwright, učitati [skriptu TC09](loadster.spec.js) i pokrenuti Play Script. Nakon uspješne provjere odabrati Load Test i jednu grupu u US West. Postaviti 3 bota do kraja prve minute, 3 do kraja druge i 0 do kraja treće. [Snimak nakon 61 sekunde](dokazi/loadster-tok.jpg) prikazuje sva tri aktivna bota.
+
+Skripta pomoću `page.setContent` kreira izdvojena polja u svakom pregledniku. Nema HTTP zahtjeva prema Internet Archiveu. Za jednu lokalnu provjeru bez Loadstera koristiti Node.js i sljedeće naredbe.
+
+```bash
+npm install --no-save @playwright/test
+npx playwright install chromium
+npx playwright test loadster.spec.js
+```
