@@ -1,0 +1,16 @@
+ID,Ručni,AllPairs,ABC,Naslov,Autor,Opis,Očitano,Status
+TC01,1,1,000,,,,"['', '', '']",PASS
+TC02,1,0,011,,Ana,Atlas,"['', 'Ana', 'Atlas']",PASS
+TC03,1,0,022,,Šimić,Život + mir,"['', 'Šimić', 'Život + mir']",PASS
+TC04,1,1,101,Ocean,,Atlas,"['Ocean', '', 'Atlas']",PASS
+TC05,1,0,112,Ocean,Ana,Život + mir,"['Ocean', 'Ana', 'Život + mir']",PASS
+TC06,1,0,120,Ocean,Šimić,,"['Ocean', 'Šimić', '']",PASS
+TC07,1,1,202,Čaj & more,,Život + mir,"['Čaj & more', '', 'Život + mir']",PASS
+TC08,1,0,210,Čaj & more,Ana,,"['Čaj & more', 'Ana', '']",PASS
+TC09,1,0,221,Čaj & more,Šimić,Atlas,"['Čaj & more', 'Šimić', 'Atlas']",PASS
+TC10,0,1,110,Ocean,Ana,,"['Ocean', 'Ana', '']",PASS
+TC11,0,1,220,Čaj & more,Šimić,,"['Čaj & more', 'Šimić', '']",PASS
+TC12,0,1,211,Čaj & more,Ana,Atlas,"['Čaj & more', 'Ana', 'Atlas']",PASS
+TC13,0,1,021,,Šimić,Atlas,"['', 'Šimić', 'Atlas']",PASS
+TC14,0,1,012,,Ana,Život + mir,"['', 'Ana', 'Život + mir']",PASS
+TC15,0,1,122,Ocean,Šimić,Život + mir,"['Ocean', 'Šimić', 'Život + mir']",PASS
